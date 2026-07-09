@@ -51,15 +51,19 @@ class PlayersTableSeeder extends Seeder
             $newPlayer->post_code = $faker->postcode();
             $newPlayer->phone = $faker->phoneNumber();
 
-            $newPlayer->photo = null;
-            $newPlayer->role = $roles[$i];
-            $newPlayer->shirt_number = $faker->unique()->numberBetween(1, 99);
             $newPlayer->career = $faker->paragraphs(3, true);
 
-            $newPlayer->team_id = $firstTeam->id;
             $newPlayer->user_id = null;
 
             $newPlayer->save();
+
+            $newPlayer->teams()->attach($firstTeam->id,
+            [
+                'photo' => null,
+                'role' => $roles[$i],
+                'shirt_number' => $faker->unique()->numberBetween(1, 30)
+            ]);
+
         }
     }
 }

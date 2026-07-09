@@ -1,3 +1,5 @@
+{{-- DEFAULT DASHBOARD --}}
+
 @extends('layouts.admin')
 
 @section('content')

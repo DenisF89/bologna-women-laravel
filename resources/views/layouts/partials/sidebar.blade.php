@@ -18,9 +18,9 @@
         <i class="bi bi-house-door"></i>Dashboard
     </a>
 
-    <a href="#" class="nav-link text-white d-flex align-items-center gap-3
-        {{ request()->routeIs('teams.*') ? 'active bg-danger' : '' }}">
-        <i class="bi bi-shield"></i>Squadre
+    <a href="{{ route('admin.teams.index') }}" class="nav-link text-white d-flex align-items-center gap-3
+        {{ request()->routeIs('admin.teams.*') ? 'active bg-danger' : '' }}">
+        <i class="fa-solid fa-shirt"></i>Squadre
     </a>
 
     <a href="#" class="nav-link text-white d-flex align-items-center gap-3

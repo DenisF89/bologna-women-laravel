@@ -7,7 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class Player extends Model
 {
     //relazione con team
-    public function team(){
-        return $this->belongsTo(Team::class);
+    public function teams(){
+        return $this->belongsToMany(Team::class)
+        ->withPivot([   //colonne della pivot
+            'photo',
+            'role',
+            'shirt_number',
+        ])
+        ->withTimestamps(); //gestisce i timestamps della pivot
     }
 }
