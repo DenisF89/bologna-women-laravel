@@ -54,6 +54,7 @@
                                     <a href="{{ route('admin.teams.show', $team) }}"
                                         class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2">
                                         <i class="bi bi-eye"></i>
+                                        <span class="d-none d-md-inline">Visualizza</span>
                                     </a>
                                 </td>
                                 <td>
@@ -61,18 +62,19 @@
                                         href="{{ route('admin.teams.edit', $team) }}"
                                         class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2">
                                         <i class="bi bi-pencil"></i>
+                                         <span class="d-none d-md-inline">Modifica</span>
                                     </a>
                                 </td>
                                 <td>
-                                    <form method="POST" action="{{ route('admin.teams.destroy', $team) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-outline-danger btn-sm" aria-label="Elimina {{ $team->name }}">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
+                                    <!-- Button trigger modal -->
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#staticBackdrop-{{ $team->id }}"
+                                        class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-2">
+                                        <i class="bi bi-trash"></i>
+                                        <span class="d-none d-md-inline">Elimina</span>
+                                    </button>
                                 </td>
                             </tr>
+                            <x-modal :data="$team" prefix="teams" />
                         @endforeach
                     </tbody>
                 </table>

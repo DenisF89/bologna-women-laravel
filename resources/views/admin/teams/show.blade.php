@@ -48,10 +48,10 @@
 
                 <div class="col-12 col-xl-5">
 
-                    <div class="bg-light border rounded-3 d-flex flex-column align-items-center justify-content-center text-secondary team-cover">
+                    <div class="bg-light border rounded-3  overflow-hidden d-flex flex-column align-items-center justify-content-center text-secondary team-cover">
                         @if ($team->image)
                             <img src="{{ asset('storage/'.$team->image)}}" alt="Foto {{ $team->name }}"
-                            class="img-fluid rounded-3 w-100 h-100 object-fit-cover team-cover">
+                            class="img-fluid rounded-3 w-100 h-100 object-fit-cover ">
                         @else
                                 <i class="bi bi-image fs-1 mb-2"></i>
                                 <span>Nessuna foto disponibile</span>
@@ -155,7 +155,7 @@
                                 </div>
                             </div>
 
-                            <a  href="#"{{--  {{ route('players.show', $player) }}" --}}
+                            <a  href="{{ route('admin.players.show', $player) }}"
                                 class="btn btn-outline-secondary w-100 mt-auto">
                                 Dettagli
                             </a>

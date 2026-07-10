@@ -23,7 +23,7 @@
         <i class="fa-solid fa-shirt"></i>Squadre
     </a>
 
-    <a href="#" class="nav-link text-white d-flex align-items-center gap-3
+    <a href="{{ route('admin.players.index') }}" class="nav-link text-white d-flex align-items-center gap-3
         {{ request()->routeIs('players.*') ? 'active bg-danger' : '' }}">
         <i class="bi bi-people"></i>Giocatrici
     </a>
