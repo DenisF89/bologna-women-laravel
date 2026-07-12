@@ -10,7 +10,12 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p>Stai per eliminare definitivamente <br><b>{{ $data->name }}</b>. </p>
+                <p>Stai per eliminare definitivamente <br>
+                    @if($prefix == 'teams')la squadra <b>{{ $data->name }}</b>
+                    @elseif($prefix == 'players')la calciatrice <b>{{ $data->first_name }} {{ $data->last_name }}</b>
+                    @elseif($prefix == 'matches')la partita <b></b>
+                    @endif
+                </b>. Tutti i dati relativi saranno cancellati</p>
                 <p>Sei sicuro di voler procedere? </p>
             </div>
             <div class="modal-footer">

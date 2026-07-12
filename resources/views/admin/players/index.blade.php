@@ -20,6 +20,34 @@
     <div class="card">
         <div class="card-body p-0">
 
+            <div class="d-flex justify-content-end m-3">
+                <form class="d-flex" action="{{ route("admin.players.index") }}" method="GET" >
+                    <div class="input-group">
+                        <select class="form-select" name="category" id="category">
+                            <option value="" disabled>Filtra categoria</option>
+                            @foreach ($categories as $category)
+                            <option value="{{ $category }}"
+                                @selected(request('category') == $category)>
+                                    {{ $category }}
+                            </option>
+                            @endforeach
+                        </select>
+                        <select class="form-select" name="season" id="season">
+                            <option value="" disabled>Filtra stagione</option>
+                            @foreach ($seasons as $season)
+                                <option value="{{ $season }}"
+                                @selected(request("season", $currentSeason) == $season)>
+                                    {{ $season }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <button type="submit" class="btn btn-outline-secondary d-inline-flex align-items-center">
+                            <i class="bi bi-funnel"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
             <div class="table-responsive">
 
                 <table class="table table-hover align-middle mb-0">

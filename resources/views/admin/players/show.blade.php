@@ -5,7 +5,7 @@
 @section('page-title', $player->first_name.' '.$player->last_name)
 
 @section('page-description')
-    {{ $currentTeam->name }} - Stagione {{ $currentSeason }}
+    {{ $currentTeam->name ?? 'Nessuna squadra' }} - Stagione {{ $currentSeason }}
 @endsection
 
 @section('page-actions')
@@ -87,15 +87,15 @@
                             </div>
                             <div class="mb-2">
                                 <small class="text-secondary d-block">Ruolo</small>
-                                <div class="fw-semibold">{{ $currentTeam->pivot->role }}</div>
+                                <div class="fw-semibold">{{ $currentTeam?->pivot?->role ?? '-' }}</div>
                             </div>
                             <div class="mb-2">
                                 <small class="text-secondary d-block">Maglia n.</small>
-                                <div class="fw-semibold">{{ $currentTeam->pivot->shirt_number }}</div>
+                                <div class="fw-semibold">{{ $currentTeam?->pivot?->shirt_number ?? '-' }}</div>
                             </div>
                             <div class="mb-2">
                                 <small class="text-secondary d-block">Squadra</small>
-                                <div class="fw-semibold">{{ $currentTeam->name }}</div>
+                                <div class="fw-semibold">{{ $currentTeam?->name ?? '-' }}</div>
                             </div>
 
                         </div>
@@ -170,8 +170,16 @@
 
      <div class="card mt-2">
         <div class="card-body p-3">
-            <h5>Squadre e Stagioni</h5>
+            <h4>Squadre e Stagioni</h4>
 
+            <div class="d-flex justify-content-end">
+                <a href="{{ route('admin.players.edit', $player) }}#teams"
+                    class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-pencil"></i>
+                    Modifica
+                </a>
+
+            </div>
             <table class="table table-hover align-middle ">
 
                 <thead class="table-light">
@@ -185,7 +193,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($player->teams as $team)
+                    @foreach ($player->teams->sortByDesc('season') as $team)
                         <tr>
                             <td>{{ $team->season }}</td>
                             <td>{{ $team->name }}</td>
