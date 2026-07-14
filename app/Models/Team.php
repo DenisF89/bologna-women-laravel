@@ -17,4 +17,9 @@ class Team extends Model
         ])
         ->withTimestamps(); //gestisce i timestamps della pivot
     }
+
+    //relazione con le Partite
+    public function games(){
+       return $this->hasMany(Game::class);
+    }
 }

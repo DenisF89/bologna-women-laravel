@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GameController;
 use App\Http\Controllers\Admin\PlayerController;
 use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\ProfileController;
@@ -31,6 +32,8 @@ Route::middleware(['auth','verified'])
     Route::resource("teams", TeamController::class);
 
     Route::resource("players", PlayerController::class);
+
+    Route::resource("games", GameController::class);
 
 });
 

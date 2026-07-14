@@ -282,6 +282,7 @@ class PlayerController extends Controller
         $player->delete();
 
         return redirect()->route("admin.players.index")
-                        ->with('success', 'Giocatrice eliminata correttamente.');
+                        //->with('success', 'Giocatrice eliminata correttamente.')
+                        ;
     }
 }

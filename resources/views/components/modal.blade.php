@@ -13,7 +13,7 @@
                 <p>Stai per eliminare definitivamente <br>
                     @if($prefix == 'teams')la squadra <b>{{ $data->name }}</b>
                     @elseif($prefix == 'players')la calciatrice <b>{{ $data->first_name }} {{ $data->last_name }}</b>
-                    @elseif($prefix == 'matches')la partita <b></b>
+                    @elseif($prefix == 'games')la partita <b>{{ $data->competition }}: {{ $data->team->name }} VS {{ $data->opponent->name }} </b>
                     @endif
                 </b>. Tutti i dati relativi saranno cancellati</p>
                 <p>Sei sicuro di voler procedere? </p>

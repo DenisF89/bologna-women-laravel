@@ -28,17 +28,17 @@
         <i class="bi bi-people"></i>Giocatrici
     </a>
 
-    {{-- <a href="#" class="nav-link text-white d-flex align-items-center gap-3">
-         {{ request()->routeIs('players.*') ? 'active bg-danger' : '' }}">
-        <i class="bi bi-person-vcard"></i>Staff
-    </a> --}}
-
-    <a href="#" class="nav-link text-white d-flex align-items-center gap-3">
+    <a href="{{ route('admin.games.index') }}" class="nav-link text-white d-flex align-items-center gap-3
+        {{ request()->routeIs('games.*') ? 'active bg-danger' : '' }}">
         <i class="fa-solid fa-futbol"></i>Partite
     </a>
 
-    <a href="#" class="nav-link text-white d-flex align-items-center gap-3">
+     <a href="#" class="nav-link text-white d-flex align-items-center gap-3">
         <i class="bi bi-trophy"></i>Classifiche
+    </a>
+
+    <a href="#" class="nav-link text-white d-flex align-items-center gap-3">
+        <i class="bi bi-person-vcard"></i>Staff
     </a>
 
     <a href="#" class="nav-link text-white d-flex align-items-center gap-3">
