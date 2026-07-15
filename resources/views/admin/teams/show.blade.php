@@ -41,6 +41,19 @@
 
 @section('content')
 
+    @if (session('error'))
+        <div id="error-alert" class="error-alert" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span>{{ session('error') }}</span>
+        </div>
+    @endif
+    @if (session('success'))
+        <div id="success-alert" class="success-alert" role="alert">
+            <i class="bi bi-check-circle-fill"></i>
+            <span> {{ session('success') }} </span>
+        </div>
+    @endif
+
     <div class="card">
         <div class="card-body p-3">
 
@@ -168,3 +181,28 @@
      </div>
 
 @endsection
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const successAlert = document.getElementById('success-alert');
+    const errorAlert = document.getElementById('error-alert');
+
+    if (successAlert) {
+        successAlert.classList.add('show');
+
+        setTimeout(function () {
+            successAlert.classList.remove('show');
+        }, 3000);
+    }
+
+    if (errorAlert) {
+        errorAlert.classList.add('show');
+
+        setTimeout(function () {
+            errorAlert.classList.remove('show');
+        }, 5000);
+    }
+
+});
+</script>

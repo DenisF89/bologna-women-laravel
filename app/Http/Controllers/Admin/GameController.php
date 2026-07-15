@@ -138,11 +138,11 @@ class GameController extends Controller
             $category = 'Prima Squadra';
         }
 
-        $games = Game::whereHas('team', function($query) use($currentSeason,$category) { //use()per usare la variabile fuori
-            $query->where('teams.season', $currentSeason);
+        $games = Game::whereHas('team', function($query) use($currentSeason, $category) { //use()per usare la variabile fuori
+            $query->where('season', $currentSeason);
 
-            if ($category !== '') {
-                $query->where('teams.category', $category);
+            if ($category != '') {
+                $query->where('category', $category);
             }
         })
         ->orderBy('played_at','asc')

@@ -93,6 +93,7 @@ class PlayerController extends Controller
             "alt.max"    => "La descrizione dell'immagine è troppo lunga.",
 
             "team_id.exists" => "Squadra non esistente",
+            "team_id.required_with" => "Scegliere una squadra se si seleziona ruolo, numero o foto",
 
             "role.in" => "Il ruolo selezionato non è valido.",
 

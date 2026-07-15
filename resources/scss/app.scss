@@ -165,11 +165,34 @@
     background-color: var(--bs-success-bg-subtle);
     color: var(--bs-success-text-emphasis);
     border: 1px solid var(--bs-success-border-subtle);
-    border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
-    transform: translate(-50%, -100px); transition: transform .4s ease;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+    transform: translate(-50%, -100px);
+    transition: transform .4s ease;
 }
 
 .success-alert.show {
+    transform: translate(-50%, 0);
+}
+
+.error-alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    z-index: 9999;
+    width: calc(100% - 32px);
+    max-width: 500px;
+    padding: 14px 20px;
+    background-color: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger-text-emphasis);
+    border: 1px solid var(--bs-danger-border-subtle);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+    transform: translate(-50%, -100px);
+    transition: transform .4s ease;
+}
+
+.error-alert.show {
     transform: translate(-50%, 0);
 }
 

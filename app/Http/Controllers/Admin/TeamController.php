@@ -21,7 +21,8 @@ class TeamController extends Controller
             "description" => "nullable|string",
             "image" => "nullable|image|mimes:jpg,jpeg,png,webp|max:2048"  //null o tipo image, formato jpg o png, grandezza max 2M (2048 kb)
             . ($isStore ? '|required_with:alt' : ''),   //condizione se controllo in store o update. Campo img obbligatorio se inserito un alt
-            "alt" => "nullable|string|max:255" //|required_with:image se c'è image è obbligatorio l'alt
+            "alt" => "nullable|string|max:255", //|required_with:image se c'è image è obbligatorio l'alt
+            "logo" => "nullable|image|mimes:jpg,jpeg,png,webp|max:2048"
         ],
         [
             "name.required" => "Il nome della squadra è obbligatorio.",
@@ -40,7 +41,10 @@ class TeamController extends Controller
             "image.max" => "L'immagine non può superare i 2 MB.",
             "image.required_with" => "la descrizione img non fa riferimento a nessuna immagine.",
             "alt.string" => "la descrizione dell'immagine deve essere un testo.",
-            "alt.max" => "la descrizione dell'immagine è troppo lunga."
+            "alt.max" => "la descrizione dell'immagine è troppo lunga.",
+            "logo.image" => "Il file caricato deve essere un'immagine.",
+            "logo.mimes" => "L'immagine deve essere in formato jpg,png o webp.",
+            "logo.max" => "L'immagine non può superare i 2 MB.",
         ]
 
         );
@@ -92,15 +96,21 @@ class TeamController extends Controller
         //controllo se nell'array data esiste la chiave "image" (quindi se è stato caricato un file)
         if(array_key_exists("image",$data))
             {
-                //caricare l'immagine in storage
                 $img_path = Storage::putFile('teams', $data['image']); //putFile rinomina univocamente l'immagine
                 $newTeam->image = $img_path;
                 //$newTeam->alt = $data['alt'];
             }
 
+        if(array_key_exists("logo",$data))
+            {
+                $logo_path = Storage::putFile('teams', $data['logo']);
+                $newTeam->logo = $logo_path;
+            }
+
         $newTeam->save();
 
-        return redirect()->route("admin.teams.show", $newTeam);
+        return redirect()->route("admin.teams.show", $newTeam)
+                        ->with( 'success','Squadra creata correttamente.' );
     }
 
     /**
@@ -145,15 +155,20 @@ class TeamController extends Controller
         //controllo se nell'array data esiste la chiave "image" (quindi se è stato caricato un file)
         if(array_key_exists("image",$data))
             {
-                //caricare l'immagine in storage
-                $img_path = Storage::putFile('teams', $data['image']); //putFile rinomina univocamente l'immagine
+                $img_path = Storage::putFile('teams', $data['image']);
                 $team->image = $img_path;
                 //$team->alt = $data['alt'];
+            }
+        if(array_key_exists("logo",$data))
+            {
+                $logo_path = Storage::putFile('teams', $data['logo']);
+                $team->logo = $logo_path;
             }
 
         $team->update();
 
-        return redirect()->route("admin.teams.show", $team);
+        return redirect()->route("admin.teams.show", $team)
+                        ->with( 'success','Squadra modificata correttamente.' );
     }
 
     /**
@@ -161,12 +176,45 @@ class TeamController extends Controller
      */
     public function destroy(Team $team)
     {
-        if($team->image)
-            {
-                Storage::delete($team->image);
-            }
+        //CONTROLLO RELAZIONE CON GAMES: elimina solo le squadre che non abbiano già disputato una partita
+
+        $hasPlayedGames = $team->games()
+            ->where('status', 'played')
+            ->exists();                     //bool
+
+        if ($hasPlayedGames) {
+            return back()                   //pagina precedente
+            ->with(                         //salva nella sessione messaggio error
+                'error',
+                'Non puoi eliminare questa squadra perché ha già disputato almeno una partita.'
+            );
+        }
+
+        // Elimino prima le partite non disputate
+        $team->games()
+            ->whereNot('status', 'played') //whereNot seleziona tutti i record con status diverso da 'played'
+            ->delete();
+
+
+        //salvo il path immagini in variabili
+         $imagePath = $team->image;
+         $logoPath = $team->logo;
 
         $team->delete();
-        return redirect()->route("admin.teams.index");
+        if ($imagePath) {
+            Storage::delete($team->image);
+        }
+
+        if ($logoPath) {
+            Storage::delete($team->logo);
+        }
+
+        return redirect()
+            ->route('admin.teams.index')
+            ->with(
+                'success',
+                'Squadra e partite non disputate eliminate correttamente.'
+            );
     }
+
 }

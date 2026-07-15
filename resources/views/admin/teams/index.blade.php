@@ -16,6 +16,19 @@
 
 @section('content')
 
+    @if (session('error'))
+        <div id="error-alert" class="error-alert" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span>{{ session('error') }}</span>
+        </div>
+    @endif
+    @if (session('success'))
+        <div id="success-alert" class="success-alert" role="alert">
+            <i class="bi bi-check-circle-fill"></i>
+            <span> {{ session('success') }} </span>
+        </div>
+    @endif
+
     <div class="card">
         <div class="card-body p-0">
 
@@ -35,7 +48,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($teams as $team)
+                        @forelse ($teams as $team)
                             <tr>
                                 <td>
                                     <span class="fw-semibold">{{ $team->name }}</span>
@@ -75,7 +88,26 @@
                                 </td>
                             </tr>
                             <x-modal :data="$team" prefix="teams" />
-                        @endforeach
+
+                            @empty
+                            <tr>
+                                <td colspan="7" class="text-center py-5" >
+                                    <i class="bi bi-shield-x fs-1 text-secondary"></i>
+
+                                    <h3 class="h5 mt-3">
+                                        Nessuna squadra trovata
+                                    </h3>
+
+                                    <p class="text-secondary mb-3">
+                                        Crea la prima squadra
+                                    </p>
+
+                                    <a href="{{ route('admin.teams.create') }}" class="btn btn-danger" >
+                                        Crea squadra
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -84,3 +116,29 @@
     </div>
 
 @endsection
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const successAlert = document.getElementById('success-alert');
+    const errorAlert = document.getElementById('error-alert');
+
+    if (successAlert) {
+        successAlert.classList.add('show');
+
+        setTimeout(function () {
+            successAlert.classList.remove('show');
+        }, 3000);
+    }
+
+    if (errorAlert) {
+        errorAlert.classList.add('show');
+
+        setTimeout(function () {
+            errorAlert.classList.remove('show');
+        }, 5000);
+    }
+
+});
+</script>

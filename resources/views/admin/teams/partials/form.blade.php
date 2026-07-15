@@ -77,29 +77,15 @@
                     </label>
                     <input type="file" id="image" name="image" class="form-control @error('image') is-invalid @enderror">
 
-                    @error('image')
-                        <div class="invalid-feedback d-block">
-                            {{ $message }}
-                        </div>
-                    @enderror
-                    <small class="text-secondary d-block mt-2">
-                        Formato consigliato: JPG, PNG o WEBP. Dimensione massima: 2MB.
-                    </small>
+                    @error('image') <div class="invalid-feedback d-block"> {{ $message }} </div> @enderror
+                    <small class="text-secondary d-block mt-2"> Formato consigliato: JPG, PNG o WEBP. Dimensione massima: 2MB. </small>
                 </div>
-
-
-
 
                 <div class="input-group align-items-center mt-2">
                     <label class="input-group-text" for="alt">Descrizione img</label>
                     <input class="form-control @error('alt') is-invalid @enderror" id="alt" name="alt" type="text" value="{{ old('alt', $team->alt ?? '' ) }}">
-                    @error('alt')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                    @error('alt')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-
-
-
             </div>
         </div>
 
@@ -107,32 +93,17 @@
         <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
 
-                <h2 class="h5 fw-bold mb-4">
-                    Logo squadra
-                </h2>
+                <h2 class="h5 fw-bold mb-4">Logo squadra</h2>
 
-                @if (!empty($team?->logo))
+                @if ($team->logo ?? false)
                     <div class="mb-3">
-                        <img
-                            src="{{ asset('storage/' . $team->logo) }}"
-                            alt="Logo {{ $team->name }}"
-                            class="img-fluid object-fit-contain border rounded-3 p-2 bg-white"
-                            style="width: 110px; height: 130px;"
-                        >
+                        <img src="{{ asset('storage/' . $team->logo) }}" alt="Logo {{ $team->name }}"
+                            class="img-fluid object-fit-contain border rounded-3 p-2 bg-white" style="width: 80px;">
                     </div>
                 @endif
 
                 <input type="file" id="logo" name="logo" class="form-control @error('logo') is-invalid @enderror" accept="image/jpeg,image/png,image/webp">
-
-                @error('logo')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-
-                <small class="text-secondary d-block mt-3">
-                    Carica il logo o stemma della squadra.
-                </small>
+                @error('logo') <div class="invalid-feedback">{{ $message }}</div> @enderror
 
             </div>
         </div>

@@ -31,7 +31,8 @@
                 <form class="d-flex" action="{{ route("admin.games.index") }}" method="GET" >
                     <div class="input-group">
                         <select class="form-select" name="category" id="category">
-                            <option value="" disabled>Filtra categoria</option>
+                            <option value="" @selected(request('category','') == '')>
+                                Tutte le categorie</option>
                             @foreach ($categories as $category)
                             <option value="{{ $category }}"
                                 @selected(request('category') == $category)>

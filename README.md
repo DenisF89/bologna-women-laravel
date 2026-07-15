@@ -1,59 +1,179 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bologna Women Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Laravel Web API + Backoffice
 
-## About Laravel
+Applicazione backend sviluppata con Laravel per la gestione dei dati del progetto Bologna FC Women.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Il backend espone API REST consumate dal frontend React e include un backoffice amministrativo realizzato con Blade.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Descrizione
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Il progetto permette di gestire dati relativi a squadre, giocatrici, avversarie e partite del settore femminile del Bologna.
 
-## Learning Laravel
+Laravel si occupa di:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Gestione delle squadre
+- Gestione delle giocatrici
+- Gestione delle partite 
+- Gestione delle avversarie
+- Gestione delle relazioni 
+- Upload di immagini e loghi
+- Esposizione dei dati tramite API REST
+- Backoffice protetto da autenticazione
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Funzionalità principali
 
-## Laravel Sponsors
+- CRUD squadre
+- CRUD giocatrici
+- CRUD partite
+- Seeder per squadre, giocatrici, avversarie e calendario
+- Relazione molti-a-molti tra squadre e giocatrici
+- Relazione uno-a-molti tra squadre e partite
+- Relazione uno-a-molti tra avversarie e partite
+- API JSON per il frontend React
+- Upload immagini tramite storage Laravel
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Tecnologie utilizzate
 
-### Premium Partners
+- Laravel
+- PHP
+- Blade
+- Laravel Breeze
+- MySQL
+- Eloquent ORM
+- API REST
+- Bootstrap
+- Laravel Storage
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Installazione
 
-## Contributing
+Clonare il progetto e installare le dipendenze PHP:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+Creare il file `.env`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+```
 
-## Security Vulnerabilities
+Generare la chiave dell'applicazione:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan key:generate
+```
 
-## License
+Configurare il database nel file `.env`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+DB_DATABASE=bologna_women
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Eseguire le migration e i seeder:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+Creare il link simbolico per le immagini:
+
+```bash
+php artisan storage:link
+```
+
+Avviare il server Laravel:
+
+```bash
+php artisan serve
+```
+
+## API
+
+Il backend espone endpoint API utilizzati dal frontend React.
+
+Esempi:
+
+```text
+GET /api/teams
+GET /api/teams/{id}
+GET /api/players
+GET /api/games
+```
+
+La risposta viene restituita in formato JSON:
+
+```php
+return response()->json([
+    "success" => true,
+    "data" => $team
+]);
+```
+
+## Relazioni principali
+
+### Squadre e giocatrici
+
+Una squadra può avere molte giocatrici e una giocatrice può appartenere a più squadre.
+
+La relazione viene gestita tramite tabella pivot:
+
+```text
+player_team
+```
+
+La pivot contiene anche dati sportivi specifici:
+
+- ruolo
+- numero di maglia
+- foto
+
+### Squadre e partite
+
+Una squadra può avere molte partite.
+
+```text
+teams 1 - N games
+```
+
+### Avversarie e partite
+
+Una avversaria può essere associata a molte partite.
+
+```text
+opponents 1 - N games
+```
+
+## Collegamento con React
+
+Il frontend React comunica con Laravel tramite chiamate Axios.
+
+Esempio:
+
+```javascript
+axios.get(import.meta.env.VITE_API_URL + "/teams");
+```
+
+Le immagini vengono caricate tramite URL pubblico dello storage Laravel:
+
+```text
+http://localhost:8000/storage
+```
+
+## Obiettivo del progetto
+
+L’obiettivo è realizzare una piattaforma separata tra backend e frontend:
+
+- Laravel gestisce dati, autenticazione, CRUD e API
+- React gestisce l’interfaccia pubblica lato utente
+
+## Stato del progetto
+
+Progetto attualmente in sviluppo.
+
+## Autore
+
+**Denis Filippini**

@@ -42,6 +42,23 @@
 
 @section('content')
 
+@php    //GESTIONE ORDINE SQUADRE NELLA PARTITA (CASA/TRASFERTA)
+
+    $leftTeam = $game->is_home ? $game->team : $game->opponent;
+    $rightTeam = $game->is_home ? $game->opponent : $game->team;
+
+    $leftScore = $game->is_home ? $game->team_score : $game->opponent_score;
+    $rightScore = $game->is_home ? $game->opponent_score : $game->team_score;
+
+    $leftDefaultLogo = $game->is_home
+        ? 'teams/bologna_logo.png'
+        : 'opponents/default.png';
+
+    $rightDefaultLogo = $game->is_home
+        ? 'opponents/default.png'
+        : 'teams/bologna_logo.png';
+@endphp
+
     <div class="card border-0 shadow-sm">
         <div class="card-body p-3">
 
@@ -53,22 +70,23 @@
                     <div class="bg-light border rounded-3 p-4 h-100 d-flex flex-column justify-content-center">
                         <div class="row align-items-center text-center g-3">
 
-                            {{-- Squadra --}}
+                            {{-- Squadra a sinista (CASA) --}}
                             <div class="col-5">
                                 <div class="mx-auto mb-3" style="width: 110px; height: 110px;">
-                                    <img src="{{ asset('storage/'.$game->team->logo ?? 'teams/bologna_logo.png') }}"
-                                        alt="Stemma {{ $game->team->name }}"
-                                        onerror="this.onerror=null; this.src='{{ asset('storage/teams/bologna_logo.png') }}';"
+                                    <img src="{{ asset('storage/'.$leftTeam->logo ?? $leftDefaultLogo) }}"
+                                        alt="Stemma {{ $leftTeam->name }}"
+                                        onerror="this.onerror=null; this.src='{{ asset('storage/'.$leftDefaultLogo) }}';"
                                         class="w-100 h-100 object-fit-contain">
                                 </div>
-                                <div class="fw-bold">{{ $game->team->name }}</div>
+                                <div class="fw-bold mb-2">{{ $leftTeam->name }}</div>
+                                <small>Casa</small>
                             </div>
 
                             {{-- Risultato --}}
                             <div class="col-2">
                                 @if ($game->status === 'played')
                                     <div class="fs-2 fw-bold text-nowrap">
-                                        {{ $game->team_score }} - {{ $game->opponent_score }}
+                                        {{ $leftScore }} - {{ $rightScore }}
                                     </div>
                                 @else
                                     <div class="fs-3 fw-bold text-secondary">VS</div>
@@ -78,12 +96,13 @@
                             {{-- Avversario --}}
                             <div class="col-5">
                                 <div class="mx-auto mb-3" style="width: 110px; height: 110px;">
-                                    <img src="{{ asset('storage/'.$game->opponent->logo ?? 'opponents/default.png') }}"
-                                                alt="Stemma {{ $game->opponent->name }}"
-                                                onerror="this.onerror=null; this.src='{{ asset('storage/opponents/default.png') }}';"
+                                    <img src="{{ asset('storage/'.$rightTeam->logo ?? $rightDefaultLogo) }}"
+                                                alt="Stemma {{ $rightTeam->name }}"
+                                                onerror="this.onerror=null; this.src='{{ asset('storage/'.$rightDefaultLogo) }}';"
                                                 class="w-100 h-100 object-fit-contain">
                                 </div>
-                                <div class="fw-bold">{{ $game->opponent->name }}</div>
+                                <div class="fw-bold mb-2">{{ $rightTeam->name }}</div>
+                                <small>Trasferta</small>
                             </div>
                         </div>
                     </div>
